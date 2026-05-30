@@ -1,0 +1,23 @@
+<div class="tarefas-container">
+  <h2>Minhas Tarefas</h2>
+
+  <form [formGroup]="tarefaForm" (ngSubmit)="adicionar()">
+    <div class="input-group">
+      <label for="titulo">Nova Tarefa:</label>
+      <input
+        id="titulo"
+        type="text"
+        formControlName="titulo"
+        placeholder="O que você precisa fazer?"
+      />
+    </div>
+
+    <button type="submit" [disabled]="tarefaForm.invalid">Salvar Tarefa</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let tarefa of tarefas">
+      {{ tarefa }}
+    </li>
+  </ul>
+</div>
